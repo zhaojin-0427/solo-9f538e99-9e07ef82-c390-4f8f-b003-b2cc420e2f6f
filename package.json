@@ -1,0 +1,14 @@
+{
+  "name": "race-timing-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Durable, crash-safe timing-point reading store for mountain trail races",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node tests/smoke.mjs && node tests/acceptance.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

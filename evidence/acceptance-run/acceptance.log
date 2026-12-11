@@ -1,0 +1,91 @@
+[server] 2026-12-11T06:14:26.638Z recovery: 0 timing points, 0 records replayed, 0 compacted
+[server] 2026-12-11T06:14:26.639Z store ready in 4ms at /workspace/evidence/acceptance-run/data-WVgamb
+[server] 2026-12-11T06:14:26.645Z listening on 127.0.0.1:28159
+2026-12-11T06:14:26.660Z server ready in 56 ms (empty store)
+2026-12-11T06:14:26.680Z PASS first report returns 201 — status=201
+2026-12-11T06:14:26.682Z PASS identical retransmit returns 200 and is not re-recorded — status=200
+2026-12-11T06:14:26.684Z PASS same read id with different content returns 409 — status=409
+2026-12-11T06:14:26.690Z PASS earliest reading is the score — readId=sem-2
+2026-12-11T06:14:26.698Z PASS void promotes the next-earliest reading — readId=sem-1
+2026-12-11T06:14:26.707Z PASS late-arriving earlier reading replaces the score — readId=sem-3
+2026-12-11T06:14:26.709Z PASS void of unknown id returns 404
+2026-12-11T06:14:26.712Z PASS retransmitting a voided reading is acknowledged but does not resurrect it — status=200 voided=true
+2026-12-11T06:14:26.714Z PASS voiding the same reading twice is idempotent
+2026-12-11T06:14:26.722Z PASS segment time uses the two winning readings — ms=1300
+2026-12-11T06:14:26.724Z PASS adjacent splits come back in race order with the read ids used — {"from":"CP1","to":"CP2","fromReadId":"sem-3","toReadId":"sem-4","fromTs":3000,"toTs":4300,"ms":1300}
+2026-12-11T06:14:26.726Z PASS results list carries the read id used for each athlete — {"bib":10,"readId":"sem-3","ts":3000,"time":3000}
+[server] 2026-12-11T06:14:26.777Z recovery: 0 timing points, 0 records replayed, 0 compacted
+[server] 2026-12-11T06:14:26.778Z store ready in 4ms at /workspace/evidence/acceptance-run/data-WVgamb
+[server] 2026-12-11T06:14:26.784Z listening on 127.0.0.1:28159
+2026-12-11T06:15:01.342Z wrote 300000 reports in 34401 ms (8721/s) p50=4.6ms p99=20.5ms
+2026-12-11T06:15:01.342Z PASS every report acknowledged — 300000/300000
+2026-12-11T06:15:01.344Z PASS void before crash returns 200
+[server] 2026-12-11T06:15:02.262Z recovery: 5 timing points, 300001 records replayed, 0 compacted
+[server] 2026-12-11T06:15:02.263Z store ready in 744ms at /workspace/evidence/acceptance-run/data-WVgamb
+[server] 2026-12-11T06:15:02.268Z listening on 127.0.0.1:28159
+2026-12-11T06:15:02.278Z PASS restart with 300000 un-compacted readings is ready under 3 s — 794 ms
+2026-12-11T06:15:02.398Z PASS every athlete survived the crash — 20000/20000
+2026-12-11T06:15:02.408Z PASS scores are identical after restart
+2026-12-11T06:15:02.683Z PASS losing readings (not just scores) survive the crash — missing=0
+2026-12-11T06:15:02.684Z PASS voids survive the crash — {"ok":true,"cp":"CP1","readId":"read-CP1-000001-2","known":true,"retained":true,"bib":1,"ts":1765000000179,"voided":true}
+2026-12-11T06:15:02.690Z PASS seal CP1 returns 200
+2026-12-11T06:15:02.692Z PASS report to sealed CP1 returns 409 — status=409
+2026-12-11T06:15:02.693Z PASS void on sealed CP1 returns 409 — status=409
+2026-12-11T06:15:02.698Z PASS seal CP2 returns 200
+2026-12-11T06:15:02.699Z PASS report to sealed CP2 returns 409 — status=409
+2026-12-11T06:15:02.700Z PASS void on sealed CP2 returns 409 — status=409
+2026-12-11T06:15:02.703Z PASS seal CP3 returns 200
+2026-12-11T06:15:02.704Z PASS report to sealed CP3 returns 409 — status=409
+2026-12-11T06:15:02.704Z PASS void on sealed CP3 returns 409 — status=409
+2026-12-11T06:15:02.708Z PASS seal CP4 returns 200
+2026-12-11T06:15:02.708Z PASS report to sealed CP4 returns 409 — status=409
+2026-12-11T06:15:02.709Z PASS void on sealed CP4 returns 409 — status=409
+2026-12-11T06:15:02.712Z PASS seal CP5 returns 200
+2026-12-11T06:15:02.713Z PASS report to sealed CP5 returns 409 — status=409
+2026-12-11T06:15:02.713Z PASS void on sealed CP5 returns 409 — status=409
+2026-12-11T06:15:02.963Z PASS compaction of CP1 returns 200 — bytes=41722
+[server] 2026-12-11T06:15:02.963Z slow POST /points/CP1/compact 249.2ms
+2026-12-11T06:15:03.188Z PASS compaction of CP2 returns 200 — bytes=41730
+[server] 2026-12-11T06:15:03.188Z slow POST /points/CP2/compact 224.4ms
+2026-12-11T06:15:03.374Z PASS compaction of CP3 returns 200 — bytes=41728
+2026-12-11T06:15:03.563Z PASS compaction of CP4 returns 200 — bytes=41728
+2026-12-11T06:15:03.803Z PASS compaction of CP5 returns 200 — bytes=41728
+2026-12-11T06:15:03.804Z data volume after sealing+compaction: 208858 bytes (0.199 MiB)
+2026-12-11T06:15:03.804Z PASS compacted data volume is under 4 MiB — 0.199 MiB (id format: seq)
+[server] 2026-12-11T06:15:03.803Z slow POST /points/CP5/compact 239.9ms
+2026-12-11T06:15:03.903Z PASS scores unchanged by compaction
+2026-12-11T06:15:03.905Z PASS athlete 20000 still queryable at compacted CP1
+2026-12-11T06:15:03.906Z PASS athlete 20000 still queryable at compacted CP2
+2026-12-11T06:15:03.907Z PASS athlete 20000 still queryable at compacted CP3
+2026-12-11T06:15:03.907Z PASS athlete 20000 still queryable at compacted CP4
+2026-12-11T06:15:03.908Z PASS athlete 20000 still queryable at compacted CP5
+[server] 2026-12-11T06:15:04.323Z recovery: 6 timing points, 4 records replayed, 5 compacted
+[server] 2026-12-11T06:15:04.324Z store ready in 243ms at /workspace/evidence/acceptance-run/data-WVgamb
+[server] 2026-12-11T06:15:04.330Z listening on 127.0.0.1:28159
+2026-12-11T06:15:04.381Z PASS server was killed mid-compaction — exit=null signal=SIGKILL
+[server] 2026-12-11T06:15:04.681Z recovery: 6 timing points, 4 records replayed, 5 compacted
+[server] 2026-12-11T06:15:04.682Z store ready in 252ms at /workspace/evidence/acceptance-run/data-WVgamb
+[server] 2026-12-11T06:15:04.688Z listening on 127.0.0.1:28159
+2026-12-11T06:15:04.723Z PASS results after mid-compaction crash match pre-compaction
+2026-12-11T06:15:04.723Z PASS point stays sealed after mid-compaction crash
+2026-12-11T06:15:04.723Z PASS no temp file left behind after recovery
+2026-12-11T06:15:04.818Z PASS compaction succeeds after the crash
+[server] 2026-12-11T06:15:04.885Z recovery: 0 timing points, 0 records replayed, 0 compacted
+[server] 2026-12-11T06:15:04.886Z store ready in 4ms at /workspace/evidence/acceptance-run/data-WVgamb
+[server] 2026-12-11T06:15:04.892Z listening on 127.0.0.1:28159
+[server] 2026-12-11T06:15:11.475Z slow POST /points/L1/compact 286.1ms
+2026-12-11T06:15:11.479Z PASS compaction of one point succeeded while another was live
+2026-12-11T06:15:11.480Z PASS live point kept accepting writes during compaction — writes=1108 errors=0
+2026-12-11T06:15:11.480Z PASS no report exceeded 200 ms during compaction — max=84.0 ms
+2026-12-11T06:15:11.568Z PASS live point kept all its readings — 20000/20000
+2026-12-11T06:15:11.623Z PASS journals are still per-point files — 2 journals
+2026-12-11T06:15:11.624Z PASS found the L3 journal — files=seg-ea142b251fa332ac4e97.log,seg-fc3eda688412744917d4.log
+[server] 2026-12-11T06:15:11.780Z recovery: truncated 11 bytes of torn tail in seg-fc3eda688412744917d4.log
+[server] 2026-12-11T06:15:11.842Z recovery: 3 timing points, 41108 records replayed, 1 compacted
+2026-12-11T06:15:11.842Z store ready in 150ms at /workspace/evidence/acceptance-run/data-WVgamb
+[server] 2026-12-11T06:15:11.849Z listening on 127.0.0.1:28159
+2026-12-11T06:15:11.956Z PASS every acknowledged reading survives a torn tail
+2026-12-11T06:15:11.956Z PASS torn tail bytes were dropped — size=473520 before=473531
+2026-12-11T06:15:11.956Z PASS server serves after torn-tail recovery — 212 ms
+2026-12-11T06:15:11.964Z PASS server keeps accepting reports after torn-tail recovery — status=201
+2026-12-11T06:15:11.965Z PASS post-recovery report is the athlete's new score — {"readId":"after-torn","ts":5,"time":5}

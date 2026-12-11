@@ -1,0 +1,350 @@
+{
+  "startedAt": "2026-12-11T06:14:26.598Z",
+  "athletes": 20000,
+  "points": [
+    "CP1",
+    "CP2",
+    "CP3",
+    "CP4",
+    "CP5"
+  ],
+  "checks": [
+    {
+      "name": "first report returns 201",
+      "pass": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "identical retransmit returns 200 and is not re-recorded",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "same read id with different content returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "earliest reading is the score",
+      "pass": true,
+      "detail": "readId=sem-2"
+    },
+    {
+      "name": "void promotes the next-earliest reading",
+      "pass": true,
+      "detail": "readId=sem-1"
+    },
+    {
+      "name": "late-arriving earlier reading replaces the score",
+      "pass": true,
+      "detail": "readId=sem-3"
+    },
+    {
+      "name": "void of unknown id returns 404",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retransmitting a voided reading is acknowledged but does not resurrect it",
+      "pass": true,
+      "detail": "status=200 voided=true"
+    },
+    {
+      "name": "voiding the same reading twice is idempotent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "segment time uses the two winning readings",
+      "pass": true,
+      "detail": "ms=1300"
+    },
+    {
+      "name": "adjacent splits come back in race order with the read ids used",
+      "pass": true,
+      "detail": "{\"from\":\"CP1\",\"to\":\"CP2\",\"fromReadId\":\"sem-3\",\"toReadId\":\"sem-4\",\"fromTs\":3000,\"toTs\":4300,\"ms\":1300}"
+    },
+    {
+      "name": "results list carries the read id used for each athlete",
+      "pass": true,
+      "detail": "{\"bib\":10,\"readId\":\"sem-3\",\"ts\":3000,\"time\":3000}"
+    },
+    {
+      "name": "every report acknowledged",
+      "pass": true,
+      "detail": "300000/300000"
+    },
+    {
+      "name": "void before crash returns 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "restart with 300000 un-compacted readings is ready under 3 s",
+      "pass": true,
+      "detail": "794 ms"
+    },
+    {
+      "name": "every athlete survived the crash",
+      "pass": true,
+      "detail": "20000/20000"
+    },
+    {
+      "name": "scores are identical after restart",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "losing readings (not just scores) survive the crash",
+      "pass": true,
+      "detail": "missing=0"
+    },
+    {
+      "name": "voids survive the crash",
+      "pass": true,
+      "detail": "{\"ok\":true,\"cp\":\"CP1\",\"readId\":\"read-CP1-000001-2\",\"known\":true,\"retained\":true,\"bib\":1,\"ts\":1765000000179,\"voided\":true}"
+    },
+    {
+      "name": "seal CP1 returns 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report to sealed CP1 returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "void on sealed CP1 returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "seal CP2 returns 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report to sealed CP2 returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "void on sealed CP2 returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "seal CP3 returns 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report to sealed CP3 returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "void on sealed CP3 returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "seal CP4 returns 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report to sealed CP4 returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "void on sealed CP4 returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "seal CP5 returns 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "report to sealed CP5 returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "void on sealed CP5 returns 409",
+      "pass": true,
+      "detail": "status=409"
+    },
+    {
+      "name": "compaction of CP1 returns 200",
+      "pass": true,
+      "detail": "bytes=41722"
+    },
+    {
+      "name": "compaction of CP2 returns 200",
+      "pass": true,
+      "detail": "bytes=41730"
+    },
+    {
+      "name": "compaction of CP3 returns 200",
+      "pass": true,
+      "detail": "bytes=41728"
+    },
+    {
+      "name": "compaction of CP4 returns 200",
+      "pass": true,
+      "detail": "bytes=41728"
+    },
+    {
+      "name": "compaction of CP5 returns 200",
+      "pass": true,
+      "detail": "bytes=41728"
+    },
+    {
+      "name": "compacted data volume is under 4 MiB",
+      "pass": true,
+      "detail": "0.199 MiB (id format: seq)"
+    },
+    {
+      "name": "scores unchanged by compaction",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "athlete 20000 still queryable at compacted CP1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "athlete 20000 still queryable at compacted CP2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "athlete 20000 still queryable at compacted CP3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "athlete 20000 still queryable at compacted CP4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "athlete 20000 still queryable at compacted CP5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "server was killed mid-compaction",
+      "pass": true,
+      "detail": "exit=null signal=SIGKILL"
+    },
+    {
+      "name": "results after mid-compaction crash match pre-compaction",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "point stays sealed after mid-compaction crash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no temp file left behind after recovery",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "compaction succeeds after the crash",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "compaction of one point succeeded while another was live",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "live point kept accepting writes during compaction",
+      "pass": true,
+      "detail": "writes=1108 errors=0"
+    },
+    {
+      "name": "no report exceeded 200 ms during compaction",
+      "pass": true,
+      "detail": "max=84.0 ms"
+    },
+    {
+      "name": "live point kept all its readings",
+      "pass": true,
+      "detail": "20000/20000"
+    },
+    {
+      "name": "journals are still per-point files",
+      "pass": true,
+      "detail": "2 journals"
+    },
+    {
+      "name": "found the L3 journal",
+      "pass": true,
+      "detail": "files=seg-ea142b251fa332ac4e97.log,seg-fc3eda688412744917d4.log"
+    },
+    {
+      "name": "every acknowledged reading survives a torn tail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "torn tail bytes were dropped",
+      "pass": true,
+      "detail": "size=473520 before=473531"
+    },
+    {
+      "name": "server serves after torn-tail recovery",
+      "pass": true,
+      "detail": "212 ms"
+    },
+    {
+      "name": "server keeps accepting reports after torn-tail recovery",
+      "pass": true,
+      "detail": "status=201"
+    },
+    {
+      "name": "post-recovery report is the athlete's new score",
+      "pass": true,
+      "detail": "{\"readId\":\"after-torn\",\"ts\":5,\"time\":5}"
+    }
+  ],
+  "metrics": {
+    "reports": 300000,
+    "writeMs": 34401,
+    "writeRate": 8721,
+    "writeLatency": {
+      "p50": 4.647151,
+      "p95": 11.993835,
+      "p99": 20.502975,
+      "max": 92.503189
+    },
+    "preCompactVolumeBytes": 11100082,
+    "restartWith300kMs": 794,
+    "finalVolumeBytes": 208858,
+    "compactedBaseBytes": 208636,
+    "compactWhileLive": {
+      "compactMs": 287,
+      "liveWrites": 1108,
+      "maxLiveMs": 83.987615,
+      "p99LiveMs": 46.457316
+    },
+    "idFormat": "seq"
+  },
+  "finishedAt": "2026-12-11T06:15:11.976Z",
+  "pointCount": 8,
+  "readsPerAthlete": 3,
+  "idFormat": "seq",
+  "ok": true
+}
